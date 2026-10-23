@@ -29,7 +29,7 @@ Visited on desktop and mobile, typically from a LinkedIn link, a GitHub profile,
 ## Capabilities and Constraints
 
 - Sections: Hero, Projects, Skills, About, Contact
-- Projects: placeholder cards built from Bishoy's descriptions — no live URLs or screenshots yet; structure ready for future real assets
+- Projects: live showcase cards and archive bento grid featuring real screenshots, live URLs, and tech stacks
 - No backend — plain static site
 - Must be responsive across desktop and mobile
 
@@ -42,7 +42,7 @@ Visited on desktop and mobile, typically from a LinkedIn link, a GitHub profile,
 ## Evidence on Hand
 
 - Developer's own description of specialization: CMS dev + full-stack projects
-- No real project screenshots available yet — placeholder cards required
+- Real project screenshots and live production URLs available across showcase and archive
 - No testimonials available — do not fabricate
 
 ## Product Principles

@@ -3369,22 +3369,26 @@ body.cursor-hover .cursor-ring {
     object-position: top center;
   }
 
-  /* 09. Something's Cooking: spans 2 columns in row 4 next to Total Spine */
-  .dcard.dcard--cooking {
+  /* 09. WeAreButtr (spans 2 columns in row 4 next to Total Spine) */
+  .dcard.dcard--cooking,
+  .dcard.dcard--buttr {
     grid-column: span 2;
     flex-direction: row;
   }
 
-  .dcard.dcard--cooking .dcard-inner {
+  .dcard.dcard--cooking .dcard-inner,
+  .dcard.dcard--buttr .dcard-inner {
     flex: 1 1 48%;
     border-right: var(--border-thin);
     border-bottom: none;
   }
 
-  .dcard.dcard--cooking .dcard-visual {
+  .dcard.dcard--cooking .dcard-visual,
+  .dcard.dcard--buttr .dcard-visual {
     flex: 1 1 52%;
     border-top: none;
     min-height: 200px;
+    padding: 1.25rem 1rem;
   }
 
   /* 10. Collaboration Banner: spans all 3 columns */
@@ -3563,9 +3567,11 @@ body.cursor-hover .cursor-ring {
   border-bottom: 1px solid #2a2a2a;
 }
 
-/* Re-enable chrome on wide and tall cards */
+/* Re-enable chrome on wide, tall, and featured 2-column cards */
 .dcard--wide .dcard-frame-chrome,
-.dcard--tall .dcard-frame-chrome {
+.dcard--tall .dcard-frame-chrome,
+.dcard--cooking .dcard-frame-chrome,
+.dcard--buttr .dcard-frame-chrome {
   display: flex;
 }
 
