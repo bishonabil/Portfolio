@@ -1,76 +1,22 @@
-# Portfolio Template
+# Bishoy Nabil — Portfolio
 
-A modern, responsive portfolio website template built with HTML, CSS, and JavaScript.
+Personal portfolio for **Bishoy Nabil**, a CMS Developer & Full-Stack Engineer specializing in scalable digital experiences.
 
-## Project Structure
+**Live Site:** https://bishonabil.github.io/Portfolio/
 
-```
-portfolio-template/
-├── index.html          # Main HTML file
-├── css/
-│   └── styles.css      # Custom styles and animations
-├── js/
-│   └── script.js       # JavaScript functionality
-├── assets/
-│   └── images/         # Image assets directory
-├── .gitignore          # Git ignore rules
-└── README.md           # Project documentation
-```
+## Tech Stack
 
-## Features
+- **HTML5 / CSS3 / Vanilla JavaScript** — static site with zero build step
+- **Three.js** — interactive 3D hero model (`3d-model.js`)
+- **GitHub Pages** — automated static deployment via [`.github/workflows/static.yml`](.github/workflows/static.yml)
 
-- **Responsive Design**: Fully responsive layout that works on all devices
-- **Modern UI**: Clean, modern interface with smooth animations
-- **Project Showcase**: Interactive project cards with modal details
-- **Smooth Scrolling**: Smooth navigation between sections
-- **Mobile Menu**: Animated mobile navigation menu
-- **Device Mockups**: Responsive device mockups for project displays
+## SEO & Indexing Setup
 
-## Technologies Used
+- Canonical URL, Open Graph, and Twitter/X Card metadata in [`index.html`](index.html)
+- `schema.org` JSON-LD (`WebSite`, `ProfilePage`, `Person`)
+- [`robots.txt`](robots.txt) and [`sitemap.xml`](sitemap.xml)
 
-- **HTML5**: Semantic markup
-- **CSS3**: Custom styles, animations, and responsive design
-- **JavaScript**: Interactive functionality and animations
-- **Tailwind CSS**: Utility-first CSS framework (via CDN)
-- **Font Awesome**: Icon library (via CDN)
-- **Google Fonts**: Inter font family
+## Contact
 
-## Getting Started
-
-1. Clone or download this repository
-2. Open `index.html` in your web browser
-3. Customize the content, images, and styling to match your needs
-
-## Customization
-
-### Adding Images
-
-Place your project images in the `assets/images/` directory and update the image paths in `index.html`.
-
-### Modifying Styles
-
-Edit `css/styles.css` to customize colors, fonts, spacing, and animations.
-
-### Updating Content
-
-Edit `index.html` to update:
-- Personal information
-- Project details
-- Contact information
-- Social media links
-
-### JavaScript Functionality
-
-Modify `js/script.js` to add or customize interactive features.
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## License
-
-This template is free to use for personal and commercial projects.
-
+- **LinkedIn:** https://www.linkedin.com/in/bishoy-nabil-1aa474320/
+- **Email:** bishonabil457@gmail.com
