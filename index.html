@@ -105,8 +105,16 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
 
     <!-- Preload critical stylesheet -->
-    <link rel="preload" href="style.css?v=13" as="style"/>
-    <link rel="stylesheet" href="style.css?v=13"/>
+    <link rel="preload" href="style.css?v=15" as="style"/>
+    <link rel="stylesheet" href="style.css?v=15"/>
+    <style>
+      #page-preloader{position:fixed;inset:0;z-index:99999;background:#0d0d0d;display:flex;align-items:center;justify-content:center;overflow:hidden}
+      #page-preloader.is-done{transform:translateY(-100%);transition:transform .38s cubic-bezier(.16,1,.3,1);pointer-events:none}
+      #page-preloader .preloader-ring{transform:rotate(-90deg);display:block}
+      #page-preloader .preloader-ring-bg{stroke:rgba(255,255,255,.14)}
+      #page-preloader .preloader-ring-fill{stroke:#FFE500}
+    </style>
+    <noscript><style>#page-preloader{display:none!important}</style></noscript>
 
     <!-- Non-blocking Google Fonts with swap display (optimized to essential weights) -->
     <link
@@ -129,6 +137,96 @@
   </head>
 
   <body>
+
+    <!-- ─── PRELOADER ──────────────────────────────────────────────── -->
+    <div id="page-preloader" class="preloader" aria-hidden="true">
+      <svg class="preloader-ring" viewBox="0 0 64 64" width="56" height="56">
+        <circle class="preloader-ring-bg" cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="4"/>
+        <circle class="preloader-ring-fill" id="preloaderRing" cx="32" cy="32" r="26" fill="none" stroke="#FFE500" stroke-width="4" stroke-linecap="butt"/>
+      </svg>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById('page-preloader');
+        var ring = document.getElementById('preloaderRing');
+        if (!el || !ring) return;
+
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var circumference = 2 * Math.PI * 26;
+        ring.style.strokeDasharray = String(circumference);
+        ring.style.strokeDashoffset = String(circumference);
+
+        var progress = 0;
+        var target = 0.84;
+        var rate = 2.6;
+        var isLoaded = false;
+        var done = false;
+        var startTime = performance.now();
+        var lastTime = startTime;
+        var rafId = 0;
+
+        function setProgress(p) {
+          progress = p;
+          ring.style.strokeDashoffset = (circumference * (1 - p)).toFixed(2);
+        }
+
+        function dismiss() {
+          if (done) return;
+          done = true;
+          cancelAnimationFrame(rafId);
+          setProgress(1);
+          setTimeout(function () {
+            el.classList.add('is-done');
+            setTimeout(function () { el.remove(); }, 420);
+          }, 90);
+        }
+
+        function tick(now) {
+          if (done) return;
+          var dt = Math.max(0, Math.min(0.05, (now - lastTime) / 1000));
+          lastTime = now;
+          var elapsed = Math.max(0, (now - startTime) / 1000);
+
+          if (isLoaded && elapsed >= 0.5) {
+            target = 1;
+            rate = 10;
+          }
+
+          var next = progress + (target - progress) * (1 - Math.exp(-dt * rate));
+          setProgress(next);
+
+          if (isLoaded && elapsed >= 0.5 && next >= 0.995) {
+            dismiss();
+            return;
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        if (!reduced) {
+          rafId = requestAnimationFrame(tick);
+        }
+
+        var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+
+        function markLoaded() {
+          if (isLoaded) return;
+          fontsReady.then(function () {
+            isLoaded = true;
+            if (reduced) dismiss();
+          }, function () {
+            isLoaded = true;
+            if (reduced) dismiss();
+          });
+        }
+
+        if (document.readyState === 'complete') {
+          markLoaded();
+        } else {
+          window.addEventListener('load', markLoaded, { once: true });
+          setTimeout(markLoaded, 4500);
+        }
+      })();
+    </script>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
@@ -1228,7 +1326,7 @@
     <!-- ─── FOOTER ────────────────────────────────────────────────── -->
     <footer role="contentinfo">
       <div class="footer-logo">BN<span>.</span></div>
-      <p class="footer-copy">© 2024 Bishoy Nabil — Designed &amp; built with obsessive care</p>
+      <p class="footer-copy">© 2027 Bishoy Nabil — Designed &amp; built with obsessive care</p>
       <div class="footer-socials">
         <a href="https://wa.me/201065116196" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp chat">
           <svg
