@@ -8,14 +8,21 @@
   /* ── Custom Cursor ─────────────────────────────────────────────── */
   const dot = document.getElementById('cursorDot');
   const ring = document.getElementById('cursorRing');
+  const scribbles = Array.from(document.querySelectorAll('.scribble'));
 
   let mouseX = -100, mouseY = -100;
+  let lastMouseX = -100, lastMouseY = -100;
   let ringX = -100, ringY = -100;
   let ringW = 40, ringH = 40;
   let rafId;
   let activeTarget = null;
 
   function animateCursor() {
+    if (document.hidden) {
+      rafId = requestAnimationFrame(animateCursor);
+      return;
+    }
+
     let targetX = mouseX;
     let targetY = mouseY;
     let targetW = 40;
@@ -34,7 +41,10 @@
     ringW += (targetW - ringW) * 0.15;
     ringH += (targetH - ringH) * 0.15;
 
-    if (dot) { dot.style.left = mouseX + 'px'; dot.style.top = mouseY + 'px'; }
+    if (dot && (mouseX !== lastMouseX || mouseY !== lastMouseY)) {
+      dot.style.left = mouseX + 'px';
+      dot.style.top = mouseY + 'px';
+    }
     if (ring) {
       ring.style.left = ringX + 'px';
       ring.style.top = ringY + 'px';
@@ -42,25 +52,25 @@
       ring.style.height = ringH + 'px';
     }
 
-    // Parallax effect for scribbles (very subtle, ghost-like drift)
-    const scribbles = document.querySelectorAll('.scribble');
-    if (scribbles.length > 0) {
+    // Parallax effect for scribbles only when pointer moved
+    if (scribbles.length > 0 && (mouseX !== lastMouseX || mouseY !== lastMouseY)) {
       const normX = (mouseX / window.innerWidth) * 2 - 1;
       const normY = (mouseY / window.innerHeight) * 2 - 1;
 
       scribbles.forEach((scribble, index) => {
         const intensity = 2 + (index * 0.8); // whisper-level depth layers
-        const moveX = normX * intensity;
-        const moveY = normY * intensity;
-        scribble.style.setProperty('--tx', `${moveX}px`);
-        scribble.style.setProperty('--ty', `${moveY}px`);
+        scribble.style.setProperty('--tx', `${normX * intensity}px`);
+        scribble.style.setProperty('--ty', `${normY * intensity}px`);
       });
     }
 
+    lastMouseX = mouseX;
+    lastMouseY = mouseY;
     rafId = requestAnimationFrame(animateCursor);
   }
 
   if (window.matchMedia('(pointer: fine)').matches) {
+    document.body.classList.add('has-custom-cursor');
     document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
     animateCursor();
 
@@ -264,10 +274,13 @@
       submitBtn.disabled = true;
 
       const formData = new FormData(form);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
 
       fetch(form.action || 'https://formspree.io/f/xljewdzw', {
         method: 'POST',
         body: formData,
+        signal: controller.signal,
         headers: {
           'Accept': 'application/json'
         }
@@ -290,9 +303,13 @@
         }
       })
       .catch(error => {
-        showFeedback('Network error. Please check your connection or reach out on WhatsApp / Email.', 'error');
+        const msg = error.name === 'AbortError'
+          ? 'Request timed out. Please try again or reach out via Email / WhatsApp.'
+          : 'Network error. Please check your connection or reach out on WhatsApp / Email.';
+        showFeedback(msg, 'error');
       })
       .finally(() => {
+        clearTimeout(timeoutId);
         submitBtn.innerHTML = originalBtnText;
         submitBtn.disabled = false;
       });
@@ -302,8 +319,8 @@
   function showFeedback(msg, type) {
     feedback.textContent = msg;
     feedback.style.display = 'block';
-    feedback.style.color = type === 'success' ? 'var(--clr-accent-3)' : 'var(--clr-accent-2)';
-    feedback.style.borderColor = type === 'success' ? 'var(--clr-accent-3)' : 'var(--clr-accent-2)';
+    feedback.style.color = type === 'success' ? 'var(--clr-accent-3)' : 'var(--clr-callout-red)';
+    feedback.style.borderColor = type === 'success' ? 'var(--clr-accent-3)' : 'var(--clr-callout-red)';
     setTimeout(() => { feedback.style.display = 'none'; }, 6000);
   }
 
